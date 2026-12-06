@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme='dark'] {
+    --bg: 9 12 18;
+    --panel: 16 21 30;
+    --raised: 24 31 43;
+    --line: 36 45 60;
+    --ink: 228 233 241;
+    --mute: 128 141 160;
+    --up: 38 194 129;
+    --down: 240 82 82;
+    --warn: 245 166 35;
+    --accent: 91 140 255;
+}
+:root[data-theme='light'] {
+    --bg: 243 245 249;
+    --panel: 255 255 255;
+    --raised: 246 248 251;
+    --line: 223 228 236;
+    --ink: 18 24 36;
+    --mute: 100 112 132;
+    --up: 14 150 98;
+    --down: 207 48 48;
+    --warn: 196 120 0;
+    --accent: 52 102 235;
+}
+html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+}
+body {
+    overflow-x: hidden;
+}
+.grid > * {
+    min-width: 0;
+}
+:focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+html[data-theme='light'] {
+    color-scheme: light;
+}
+body {
+    @apply bg-bg text-ink font-sans antialiased;
+}
+.num {
+    @apply font-mono;
+    font-variant-numeric: tabular-nums;
+}
+.card {
+    @apply bg-panel border border-line/70 rounded-2xl shadow-sm;
+}
+[id] {
+    scroll-margin-top: 5rem;
+}
+.term:target {
+    background: rgb(var(--accent) / 0.12);
+}
+.label {
+    @apply text-[11px] uppercase tracking-wider text-mute font-medium;
+}
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background: rgb(var(--line));
+    border-radius: 8px;
+}
+@keyframes shimmer {
+    0% { opacity: 0.5; }
+    50% { opacity: 0.9; }
+    100% { opacity: 0.5; }
+}
+.skeleton {
+    @apply bg-raised rounded-md;
+    animation: shimmer 1.4s ease-in-out infinite;
+}
