@@ -1,0 +1,62 @@
+# Environments
+.env
+.env.local
+.env.*.local
+.venv/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Backend (Python)
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.py[cod]
+backend/*$py.class
+backend/.pytest_cache/
+backend/alembic/versions/*
+backend/.coverage
+backend/htmlcov/
+
+# Frontend (Node / Next.js)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.pnp.*
+frontend/.yarn/cache/
+frontend/.yarn/unplugged/
+frontend/.yarn/build-state.yml
+
+# Data & ML Models
+data/*.csv
+data/*.json
+data/*.db
+data/*.sqlite3
+models/*.pt
+models/*.pth
+models/*.pkl
+*.h5
+
+# OS & IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+logs/
+
+# Build and Dist
+build/
+dist/
+*.egg-info/
+
+# Revamp v2 artifacts
+data/cache/
+data/*.db
+models/*.csv
+models/*.pkl
+frontend/tsconfig.tsbuildinfo
+node_modules/
+__pycache__/
+*.pyc
